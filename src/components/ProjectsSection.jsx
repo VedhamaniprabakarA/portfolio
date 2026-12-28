@@ -30,8 +30,9 @@ export default function ProjectsSection() {
             <span className="section-eyebrow">Selected Engineering Work</span>
             <h2 className="section-title">Featured Projects &amp; Systems</h2>
             <p className="section-desc">
-              Production AI agents, fine-tuned healthcare LLMs, autonomous QA
-              pipelines, and full-stack time-series forecasting platforms.
+              Agentic cybercrime investigation systems, autonomous mobile &amp;
+              desktop AI agents, fine-tuned healthcare LLMs, QA pipelines, and
+              full-stack time-series forecasting platforms.
             </p>
           </div>
 

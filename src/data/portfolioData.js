@@ -32,6 +32,103 @@ export const PROJECT_CATEGORIES = [
 
 export const PROJECTS = [
   {
+    id: 'cybersakthi-ai',
+    featured: true,
+    title: 'CyberSakthi AI',
+    subtitle: 'Agentic AI-Powered Cybercrime Investigation Assistant',
+    category: 'AI Agents',
+    tags: ['AI Agents', 'LLMs & RAG', 'Backend & APIs'],
+    year: '2026',
+    status: 'TN Police Hackathon 2026 Prototype',
+    accent: 'cyan',
+    repoUrl: 'https://github.com/VedhamaniprabakarA/CyberSakthi-AI',
+    summary:
+      'An agentic AI cybercrime investigation platform for authorized investigators that intakes and SHA-256 verifies digital evidence, orchestrates 6 specialized LangGraph agents, queries SOPs via grounded RAG, and drafts reports gated by mandatory Human-in-the-Loop approval.',
+    metrics: [
+      { label: 'Agent Pipeline', value: '6 LangGraph Agents' },
+      { label: 'AI Evaluation', value: 'F1 0.9877 · 22 Cases' },
+      { label: 'Test Suite', value: '52 Pytest · 14/14 E2E' },
+    ],
+    techStack: [
+      'Python',
+      'FastAPI',
+      'LangGraph',
+      'ChromaDB',
+      'Sentence Transformers',
+      'Ollama (Qwen3)',
+      'PostgreSQL 16',
+      'React 19',
+      'TypeScript',
+      'Tailwind CSS',
+      'Recharts',
+      'Docker',
+    ],
+    architecture: [
+      {
+        stage: 'Immutable Forensics Vault',
+        detail:
+          'Write-once original evidence storage (originals/ vs extracted/) with intake SHA-256 hashing, integrity re-verification, tamper-blocked downloads, JWT + 5-role RBAC, and hash-chained append-only audit logs.',
+      },
+      {
+        stage: '6-Agent LangGraph Orchestrator',
+        detail:
+          'Typed StateGraph chaining Intake, Analysis (IoC extraction separating observed facts vs inferred notes), Correlation (CONFIRMED vs POSSIBLE), UTC Timeline, local Threat Intelligence, and Report Generation with guardrail checks.',
+      },
+      {
+        stage: 'Grounded RAG & HITL Gate',
+        detail:
+          'CPU-bound all-MiniLM-L6-v2 + ChromaDB cosine retrieval with post-LLM grounding validation, pausing at a non-bypassable LangGraph interrupt() checkpoint until investigator approval seals a SHA-256 report digest.',
+      },
+    ],
+  },
+  {
+    id: 'jarvis-mobile-ai-agent',
+    featured: true,
+    title: 'Jarvis Mobile AI Agent',
+    subtitle: 'Native Android Autonomous App-Control & Voice AI Agent',
+    category: 'AI Agents',
+    tags: ['AI Agents', 'Backend & APIs'],
+    year: '2026',
+    status: 'Standalone Android APK + ADB Server',
+    accent: 'violet',
+    repoUrl: 'https://github.com/VedhamaniprabakarA/Custom_Agent/tree/main/Mobile_app',
+    summary:
+      'A standalone Kotlin & Jetpack Compose Android AI automation agent (with a companion Node.js ADB server) that discovers installed apps, reads live UI screen trees, executes tap/type/swipe actions via AccessibilityService, and adds hands-free "Hey Jarvis" wake-word voice control with a floating overlay.',
+    metrics: [
+      { label: 'LLM Providers', value: '8 APIs + Ollama LAN' },
+      { label: 'On-Device UI', value: 'Accessibility + Overlay' },
+      { label: 'Voice Mode', value: 'Wake Word + TTS' },
+    ],
+    techStack: [
+      'Kotlin',
+      'Jetpack Compose',
+      'Android AccessibilityService',
+      'OverlayService',
+      'SpeechRecognizer & TTS',
+      'Node.js',
+      'ADB',
+      'Ollama',
+      'OpenAI-Compatible APIs',
+    ],
+    architecture: [
+      {
+        stage: 'Multi-Provider Tool Router',
+        detail:
+          'LlmClient dispatches OpenAI, Groq, DeepSeek, OpenRouter, Mistral, Anthropic, Gemini, custom OpenAI-compatible endpoints, and LAN Ollama with typed tools (open_app, maps_directions, read_screen, tap, type_text, swipe, global_action).',
+      },
+      {
+        stage: 'Voice & Overlay Interface',
+        detail:
+          'Foreground OverlayService renders a floating bubble, quick-action panel, and visual tap ripples over other apps, paired with VoiceAssistantManager for "Hey Jarvis" wake-word detection and spoken TTS responses.',
+      },
+      {
+        stage: 'Accessibility & ADB Execution',
+        detail:
+          'Runs natively on Android (SDK 26–35) via JarvisAccessibilityService and PackageManager with confirmations on sensitive actions, or remotely over USB/Wireless ADB through the Node.js adb-agent server.',
+      },
+    ],
+  },
+  {
     id: 'jarvis-ai-agent',
     featured: true,
     title: 'Jarvis / VJ-AI Agent',
@@ -331,7 +428,8 @@ export const SKILL_GROUPS = [
     items: [
       'LLaMA 3.2 Fine-Tuning',
       'TinyLLaMA / LoRA (PEFT)',
-      'Retrieval-Augmented Generation (RAG)',
+      'RAG / ChromaDB',
+      'Sentence Transformers',
       'Hugging Face Transformers',
       'PyTorch',
       'TensorFlow / Keras',
@@ -347,10 +445,12 @@ export const SKILL_GROUPS = [
       'Python',
       'Django & DRF',
       'FastAPI',
+      'TypeScript',
       'REST APIs',
       'LangGraph',
       'LangChain',
       'React',
+      'Kotlin / Jetpack Compose',
       'PySide6 / Electron',
     ],
   },

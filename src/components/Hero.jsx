@@ -13,15 +13,27 @@ import { PROFILE } from '../data/portfolioData';
 
 const RUNTIME_TABS = [
   {
-    key: 'jarvis',
-    label: 'Jarvis Agent',
-    command: 'python app.py --providers ollama,openai,groq',
-    badge: 'Desktop + Mobile',
+    key: 'cybersakthi',
+    label: 'CyberSakthi AI',
+    command: 'uvicorn app.main:app --port 8000  # LangGraph + RAG',
+    badge: '6 AI Agents',
     lines: [
-      'ModelRouter     -> Ollama | OpenAI | Groq | DeepSeek',
-      'SafetyGate      -> Human approval card before OS/Web act',
-      'DesktopSurface  -> PySide6 + Electron + Playwright pointer',
-      'MobileSurface   -> Node ADB server + Kotlin Accessibility APK',
+      'ForensicsVault  -> Write-once SHA-256 + 5-role RBAC',
+      'AgentGraph      -> Intake · Analysis · Corr · Time · Intel · Report',
+      'GroundedRAG     -> all-MiniLM-L6-v2 (CPU) + ChromaDB cosine',
+      'HITLApproval    -> LangGraph interrupt() + sealed report hash',
+    ],
+  },
+  {
+    key: 'jarvis-mobile',
+    label: 'Jarvis Mobile',
+    command: 'adb install Jarvis-AI-Agent.apk  # Android SDK 26-35',
+    badge: 'Android Agent',
+    lines: [
+      'LlmRouter       -> 8 Cloud APIs + local/LAN Ollama models',
+      'VoiceEngine     -> "Hey Jarvis" wake word + TTS replies',
+      'OverlayUI       -> Floating bubble + live tap ripple feedback',
+      'AppControl      -> AccessibilityService + Node.js ADB bridge',
     ],
   },
   {
@@ -34,18 +46,6 @@ const RUNTIME_TABS = [
       'ClinicalRAG     -> Pandas structured lookup (rag/csv_query.py)',
       'Capabilities    -> Patient lookup & offline medical Q&A',
       'ModelHub        -> vedhamani/CareMinds-AI (Hugging Face)',
-    ],
-  },
-  {
-    key: 'qa',
-    label: 'QA Testing Agent',
-    command: 'python main.py --model qwen3:4b --playwright',
-    badge: 'Autonomous QA',
-    lines: [
-      'IntentRouter    -> Single-page test vs. full site crawl',
-      'DOMInspector    -> CSS selectors, XPath, ARIA, screenshots',
-      'ScriptGen       -> Auto-generated & validated Playwright code',
-      'Execution       -> Non-destructive E2E smoke & UI checks',
     ],
   },
   {
