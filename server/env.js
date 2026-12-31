@@ -92,8 +92,8 @@ export function getServiceAccountConfig() {
   };
 }
 
-export function getConfigStatus() {
-  const oauth = getGoogleOAuthConfig();
+export function getConfigStatus(req) {
+  const oauth = getGoogleOAuthConfig(req);
   let sheets = { configured: false };
   try {
     sheets = getServiceAccountConfig();
@@ -104,12 +104,12 @@ export function getConfigStatus() {
   const hasAllowlist = getAllowedEmails().length > 0;
 
   return {
-    oauthConfigured: oauth.configured,
+    oauthConfigured: Boolean(oauth.clientId && oauth.clientSecret),
     sheetsConfigured: sheets.configured,
     sessionConfigured: hasSessionSecret,
     allowlistConfigured: hasAllowlist,
     ready:
-      oauth.configured &&
+      Boolean(oauth.clientId && oauth.clientSecret) &&
       sheets.configured &&
       hasSessionSecret &&
       hasAllowlist,

@@ -109,7 +109,7 @@ export default async function handler(req, res) {
 
       const session = getSessionFromRequest(req);
       if (!session) {
-        const status = getConfigStatus();
+        const status = getConfigStatus(req);
         return sendJson(res, 401, {
           authenticated: false,
           configured: status.oauthConfigured && status.sessionConfigured && status.allowlistConfigured,
