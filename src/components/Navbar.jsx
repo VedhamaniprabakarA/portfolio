@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Moon, Sun, Menu, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Moon, Sun, Menu, X, Lock } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
@@ -95,6 +96,15 @@ export default function Navbar({ theme, onToggleTheme }) {
             Hire / Connect
           </a>
 
+          <Link
+            to="/admin/login"
+            className="icon-btn desktop-only"
+            aria-label="Owner Sign In"
+            title="Owner Sign In"
+          >
+            <Lock size={16} />
+          </Link>
+
           <button
             type="button"
             className="icon-btn mobile-only"
@@ -126,6 +136,14 @@ export default function Navbar({ theme, onToggleTheme }) {
           >
             Hire / Connect
           </a>
+          <Link
+            to="/admin/login"
+            className="btn btn--ghost mobile-menu__cta"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Lock size={15} />
+            Owner Sign In
+          </Link>
         </div>
       )}
     </header>
