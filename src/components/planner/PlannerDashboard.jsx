@@ -19,6 +19,7 @@ import KanbanBoard from './KanbanBoard';
 import PlannerCharts from './PlannerCharts';
 import PlannerOverview from './PlannerOverview';
 import PlannerSidebar from './PlannerSidebar';
+import TaskManager from './TaskManager';
 import TaskModal from './TaskModal';
 import { formatTimestamp, getTodayStr, isTaskOverdue } from './plannerUtils';
 
