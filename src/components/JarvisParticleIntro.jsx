@@ -513,7 +513,7 @@ export default function JarvisParticleIntro() {
           <div className="jarvis-topbar">
             <div className="jarvis-telemetry">
               <span className="jarvis-pulse-dot" />
-              <span>J.A.R.V.I.S. // HOLO-BIO v2.7</span>
+              <span>{PROFILE.name}</span>
             </div>
 
             <button
