@@ -1,0 +1,445 @@
+/* ==========================================================================
+   J.A.R.V.I.S. Nano-Particle Portrait Intro & Holographic Bio HUD
+   ========================================================================== */
+
+.jarvis-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 45%, #071326 0%, #020409 62%, #000000 100%);
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: jarvisFadeIn 0.35s ease;
+}
+
+.jarvis-overlay--closing {
+  animation: jarvisFadeOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+.jarvis-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Subtle tactical grid & vignette */
+.jarvis-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.72) 100%);
+  background-size: 56px 56px, 56px 56px, 100% 100%;
+  pointer-events: none;
+}
+
+/* Corner HUD Brackets */
+.jarvis-hud-corner {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-color: rgba(0, 212, 255, 0.45);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.jarvis-hud-corner--tl {
+  top: 20px;
+  left: 20px;
+  border-width: 2px 0 0 2px;
+}
+
+.jarvis-hud-corner--tr {
+  top: 20px;
+  right: 20px;
+  border-width: 2px 2px 0 0;
+}
+
+.jarvis-hud-corner--bl {
+  bottom: 20px;
+  left: 20px;
+  border-width: 0 0 2px 2px;
+}
+
+.jarvis-hud-corner--br {
+  bottom: 20px;
+  right: 20px;
+  border-width: 0 2px 2px 0;
+}
+
+/* Top Telemetry Bar */
+.jarvis-topbar {
+  position: absolute;
+  top: 22px;
+  left: 76px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.jarvis-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  text-transform: uppercase;
+}
+
+.jarvis-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00d4ff;
+  box-shadow: 0 0 12px 3px rgba(0, 212, 255, 0.75);
+  animation: jarvisPulse 1.2s ease-in-out infinite;
+}
+
+.jarvis-skip-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 212, 255, 0.38);
+  background: rgba(5, 15, 30, 0.72);
+  backdrop-filter: blur(10px);
+  color: #e0f2fe;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.jarvis-skip-btn:hover {
+  border-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+/* Bottom Progress Readout */
+.jarvis-bottombar {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 4;
+  pointer-events: none;
+  width: min(440px, calc(100vw - 48px));
+}
+
+.jarvis-phase-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(186, 230, 253, 0.9);
+  text-align: center;
+}
+
+.jarvis-bar-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.16);
+  overflow: hidden;
+}
+
+.jarvis-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2b8cff, #00d4ff, #8ef51e);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.8);
+  transition: width 0.12s linear;
+}
+
+/* Holographic Bio Reveal Card */
+.jarvis-bio-stage {
+  position: relative;
+  z-index: 5;
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 28px 30px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(6, 18, 36, 0.88), rgba(3, 8, 18, 0.92));
+  border: 1px solid rgba(0, 212, 255, 0.42);
+  box-shadow:
+    0 32px 90px -24px rgba(0, 0, 0, 0.95),
+    0 0 42px -12px rgba(0, 212, 255, 0.35),
+    inset 0 0 32px -18px rgba(43, 140, 255, 0.4);
+  backdrop-filter: blur(18px);
+  animation: jarvisBioReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.jarvis-bio-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.jarvis-bio-avatar-ring {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(from 0deg, #00d4ff, #2b8cff, #8ef51e, #00d4ff);
+  flex-shrink: 0;
+  box-shadow: 0 0 28px -4px rgba(0, 212, 255, 0.65);
+}
+
+.jarvis-bio-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 38% 18%;
+  display: block;
+  background: #030508;
+  border: 2px solid #040914;
+}
+
+.jarvis-bio-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8ef51e;
+  margin-bottom: 6px;
+}
+
+.jarvis-bio-name {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  background: linear-gradient(110deg, #ffffff 10%, #7dd3fc 58%, #8ef51e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.jarvis-bio-role {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #bae6fd;
+  font-weight: 500;
+}
+
+.jarvis-bio-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.jarvis-bio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+.jarvis-bio-summary {
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: #cbd5e1;
+}
+
+.jarvis-bio-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.jarvis-bio-stat {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(15, 31, 56, 0.56);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.jarvis-bio-stat__val {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.jarvis-bio-stat__label {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.jarvis-bio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+/* Floating Replay Trigger on Public Portfolio */
+.jarvis-launch-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 12px 30px -10px rgba(0, 0, 0, 0.7),
+    0 0 22px -6px rgba(0, 212, 255, 0.45);
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.jarvis-launch-fab:hover {
+  transform: translateY(-2px);
+  border-color: #00d4ff;
+  box-shadow:
+    0 16px 36px -10px rgba(0, 0, 0, 0.8),
+    0 0 28px -4px rgba(0, 212, 255, 0.7);
+}
+
+.jarvis-launch-fab__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00d4ff;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.9);
+  animation: jarvisPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes jarvisFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes jarvisFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes jarvisBioReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.95);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes jarvisPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@media (max-width: 720px) {
+  .jarvis-topbar {
+    left: 20px;
+    right: 20px;
+    top: 16px;
+  }
+
+  .jarvis-hud-corner {
+    width: 26px;
+    height: 26px;
+  }
+
+  .jarvis-bio-stage {
+    padding: 20px 18px;
+  }
+
+  .jarvis-bio-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .jarvis-bio-meta,
+  .jarvis-bio-actions {
+    justify-content: center;
+  }
+
+  .jarvis-bio-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jarvis-launch-fab {
+    right: 14px;
+    bottom: 14px;
+    padding: 9px 13px;
+    font-size: 0.72rem;
+  }
+}

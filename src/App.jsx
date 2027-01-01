@@ -7,6 +7,7 @@ import ExperienceSection from './components/ExperienceSection';
 import SkillsSection from './components/SkillsSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import JarvisParticleIntro from './components/JarvisParticleIntro';
 
 const AdminLogin = lazy(() => import('./pages/AdminLogin'));
 const AdminPlanner = lazy(() => import('./pages/AdminPlanner'));
@@ -18,6 +19,7 @@ function PublicPortfolio({ theme, toggleTheme }) {
       <div className="bg-glow bg-glow--1" aria-hidden="true" />
       <div className="bg-glow bg-glow--2" aria-hidden="true" />
 
+      <JarvisParticleIntro />
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />
