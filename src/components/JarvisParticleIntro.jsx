@@ -10,7 +10,6 @@ import {
   RotateCcw,
   ShieldCheck,
   Sparkles,
-  X,
 } from 'lucide-react';
 import { EDUCATION, EXPERIENCE, PROFILE } from '../data/portfolioData';
 import '../styles/jarvis-intro.css';
@@ -20,9 +19,10 @@ const SESSION_KEY = 'vp-jarvis-intro-seen';
 
 // Timeline in milliseconds
 const T_ASSEMBLE_END = 3000;
-const T_HOLD_END = 4800;
-const T_EXPLODE_END = 7050;
-const T_BIO_SHOW = 6050;
+const T_HOLD_END = 4700;
+const T_BIO_SHOW = 5750;
+const T_EXPLODE_END = 6950;
+const T_AUTO_CLOSE = 9400; // Auto-close ~3.6s after bio reveal & dust flight
 
 function easeOutExpo(t) {
   return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
@@ -287,6 +287,7 @@ export default function JarvisParticleIntro() {
 
       const startTime = performance.now();
       let bioTriggered = false;
+      let autoCloseTriggered = false;
       let lastLabel = '';
       let lastPct = -1;
 
@@ -312,7 +313,7 @@ export default function JarvisParticleIntro() {
         }
 
         // Update UI telemetry sparingly
-        const pct = Math.min(100, Math.round((elapsed / T_EXPLODE_END) * 100));
+        const pct = Math.min(100, Math.round((elapsed / T_AUTO_CLOSE) * 100));
         if (pct !== lastPct && pct % 2 === 0) {
           lastPct = pct;
           setProgress(pct);
@@ -323,8 +324,10 @@ export default function JarvisParticleIntro() {
           nextLabel = 'IDENTITY VERIFIED // VEDHAMANI PRABAKAR A';
         } else if (elapsed >= T_HOLD_END && elapsed < T_BIO_SHOW) {
           nextLabel = 'SHOCKWAVE COLLISION — DISPERSING NANO-DUST...';
-        } else if (elapsed >= T_BIO_SHOW) {
+        } else if (elapsed >= T_BIO_SHOW && elapsed < T_AUTO_CLOSE - 700) {
           nextLabel = 'BIO PROFILE DECRYPTED // READY';
+        } else if (elapsed >= T_AUTO_CLOSE - 700) {
+          nextLabel = 'ENTERING PORTFOLIO...';
         }
         if (nextLabel !== lastLabel) {
           lastLabel = nextLabel;
@@ -334,6 +337,23 @@ export default function JarvisParticleIntro() {
         if (elapsed >= T_BIO_SHOW && !bioTriggered) {
           bioTriggered = true;
           setShowBio(true);
+        }
+
+        if (elapsed >= T_AUTO_CLOSE && !autoCloseTriggered) {
+          autoCloseTriggered = true;
+          try {
+            sessionStorage.setItem(SESSION_KEY, '1');
+          } catch {
+            // Ignore storage errors
+          }
+          setClosing(true);
+          window.setTimeout(() => {
+            setOpen(false);
+            setClosing(false);
+            setShowBio(false);
+            setProgress(0);
+          }, 420);
+          return;
         }
 
         // HUD Arc Rings
@@ -515,15 +535,6 @@ export default function JarvisParticleIntro() {
               <span className="jarvis-pulse-dot" />
               <span>{PROFILE.name}</span>
             </div>
-
-            <button
-              type="button"
-              className="jarvis-skip-btn"
-              onClick={closeOverlay}
-            >
-              <X size={14} />
-              {showBio ? 'Close' : 'Skip Intro'}
-            </button>
           </div>
 
           {showBio && (
@@ -620,7 +631,7 @@ export default function JarvisParticleIntro() {
             <div className="jarvis-bar-track">
               <div
                 className="jarvis-bar-fill"
-                style={{ width: `${showBio ? 100 : progress}%` }}
+                style={{ width: `${progress}%` }}
               />
             </div>
           </div>
