@@ -12,7 +12,6 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  animation: jarvisFadeIn 0.35s ease;
 }
 
 .jarvis-overlay--closing {
@@ -321,7 +320,7 @@
 /* Floating Replay Trigger on Public Portfolio */
 .jarvis-launch-fab {
   position: fixed;
-  right: 22px;
+  left: 22px;
   bottom: 22px;
   z-index: 45;
   display: inline-flex;
@@ -437,7 +436,7 @@
   }
 
   .jarvis-launch-fab {
-    right: 14px;
+    left: 14px;
     bottom: 14px;
     padding: 9px 13px;
     font-size: 0.72rem;
